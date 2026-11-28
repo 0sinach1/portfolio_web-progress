@@ -3,6 +3,7 @@ const IMPORTS = {
   home: () => import('../pages/Home.jsx'),
   projects: () => import('../pages/Projects.jsx'),
   me: () => import('../pages/Me.jsx'),
+  photos: () => import('../pages/Photos.jsx'),
   contact: () => import('../pages/Contact.jsx'),
   missing: () => import('../pages/Missing.jsx'),
 }

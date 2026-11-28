@@ -1,15 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 
-const INTERACTIVE = 'a, button, [role="button"], summary, label, select'
-const TEXTUAL = 'input:not([type="checkbox"]):not([type="radio"]), textarea, [contenteditable="true"]'
-
+/*
+ * The system cursor stays as it is. Over anything marked data-cursor="Title|A short note",
+ * it opens into a card that carries the note. The notes are extras: nothing depends on them.
+ */
 export default function Cursor() {
-  const bubble = useRef(null)
-  const dot = useRef(null)
   const [enabled, setEnabled] = useState(false)
+  const anchor = useRef(null)
+  const card = useRef(null)
+  const title = useRef(null)
+  const note = useRef(null)
 
   useEffect(() => {
-    // Mouse and trackpad only. Touch screens keep native behaviour.
     const mq = window.matchMedia('(hover: hover) and (pointer: fine)')
     const update = () => setEnabled(mq.matches)
     update()
@@ -19,58 +21,98 @@ export default function Cursor() {
 
   useEffect(() => {
     if (!enabled) return
-    const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const target = { x: 0, y: 0 }
-    const pos = { x: 0, y: 0, s: 1 }
-    let scale = 1, seen = false, raf = 0, last = performance.now()
+    const calmQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const target = { x: -100, y: -100 }
+    const pos = { x: -100, y: -100 }
+    let active = null
+    let text = ''
+    let raf = 0
+    let last = performance.now()
+    let inside = false
+
+    const close = () => {
+      active = null
+      text = ''
+      anchor.current?.classList.remove('open')
+      delete document.documentElement.dataset.pointer
+    }
+
+    const inspect = (node) => {
+      const found = inside ? node?.closest?.('[data-cursor]') : null
+      if (!found) { if (active) close(); return }
+      if (found === active && found.dataset.cursor === text) return
+      const fresh = !active
+      active = found
+      text = found.dataset.cursor
+      const [head, body = ''] = text.split('|')
+      title.current.textContent = head
+      note.current.textContent = body
+      note.current.hidden = !body
+      // Measure the content so the card can grow from a dot to exactly this size.
+      const content = card.current.firstChild
+      card.current.style.setProperty('--w', `${content.offsetWidth}px`)
+      card.current.style.setProperty('--h', `${content.offsetHeight}px`)
+      if (fresh) { pos.x = target.x; pos.y = target.y }
+      anchor.current.classList.add('open')
+      document.documentElement.dataset.pointer = 'expanded'
+    }
 
     const loop = (now) => {
-      const dt = Math.min(64, now - last)
+      const k = calmQuery.matches ? 1 : 1 - Math.exp(-Math.min(64, now - last) / 60)
       last = now
-      // Frame-rate independent easing, so the lag feels the same at 60Hz and 120Hz.
-      const k = calm.matches ? 1 : 1 - Math.exp(-dt / 70)
       pos.x += (target.x - pos.x) * k
       pos.y += (target.y - pos.y) * k
-      pos.s += (scale - pos.s) * k
-      if (bubble.current) bubble.current.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) scale(${pos.s})`
+      if (anchor.current) {
+        anchor.current.firstChild.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`
+        const w = card.current.firstChild.offsetWidth
+        const h = card.current.firstChild.offsetHeight
+        // Open towards whichever side has room.
+        const x = pos.x + 14 + w > window.innerWidth - 8 ? pos.x - 14 - w : pos.x + 14
+        const y = pos.y + 18 + h > window.innerHeight - 8 ? pos.y - 14 - h : pos.y + 18
+        card.current.style.transform = `translate3d(${Math.max(8, x)}px, ${Math.max(8, y)}px, 0)`
+      }
       raf = requestAnimationFrame(loop)
     }
+
     const move = (e) => {
-      if (e.pointerType === 'touch' || !bubble.current || !dot.current) return
-      target.x = e.clientX; target.y = e.clientY
-      if (!seen) { seen = true; pos.x = target.x; pos.y = target.y }
-      const textual = e.target.closest?.(TEXTUAL)
-      const hot = !textual && e.target.closest?.(INTERACTIVE)
-      scale = hot ? 1.65 : 1
-      bubble.current.dataset.hot = hot ? 'true' : 'false'
-      document.documentElement.dataset.pointer = textual ? 'text' : 'on'
-      dot.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`
+      if (e.pointerType === 'touch') return
+      inside = true
+      target.x = e.clientX
+      target.y = e.clientY
+      inspect(e.target)
     }
-    const down = () => (scale *= 0.82)
-    const up = () => (scale /= 0.82)
-    const leave = () => { document.documentElement.dataset.pointer = 'off'; seen = false }
+    // Content can change under a still pointer (scrolling, page turns, filters), so look again.
+    const recheck = () => inspect(document.elementFromPoint(target.x, target.y))
+    const later = () => setTimeout(recheck, 30)
+    const timer = setInterval(recheck, 300)
+    const leave = () => { inside = false; close() }
 
     window.addEventListener('pointermove', move, { passive: true })
-    window.addEventListener('pointerdown', down)
-    window.addEventListener('pointerup', up)
+    window.addEventListener('scroll', recheck, { passive: true })
+    window.addEventListener('click', later)
     document.documentElement.addEventListener('pointerleave', leave)
     raf = requestAnimationFrame(loop)
     return () => {
       cancelAnimationFrame(raf)
+      clearInterval(timer)
+      close()
       window.removeEventListener('pointermove', move)
-      window.removeEventListener('pointerdown', down)
-      window.removeEventListener('pointerup', up)
+      window.removeEventListener('scroll', recheck)
+      window.removeEventListener('click', later)
       document.documentElement.removeEventListener('pointerleave', leave)
-      delete document.documentElement.dataset.pointer
     }
   }, [enabled])
 
   if (!enabled) return null
   return (
-    <div aria-hidden="true">
-      <div ref={bubble} className="cursor-bubble"><span /></div>
-      {/* The dot has no lag, so clicking stays precise. */}
-      <div ref={dot} className="cursor-dot" />
+    <div ref={anchor} className="cursor" aria-hidden="true">
+      <div className="cursor-dot" />
+      <div ref={card} className="cursor-card">
+        <div className="cursor-content">
+          <strong ref={title} />
+          <span ref={note} />
+        </div>
+      </div>
     </div>
   )
 }

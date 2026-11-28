@@ -1,20 +1,3 @@
-/* Cursor */
-:root[data-pointer='on'], :root[data-pointer='on'] * { cursor: none !important; }
-.cursor-bubble, .cursor-dot { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 100; opacity: 0; transition: opacity 0.2s; will-change: transform; }
-:root[data-pointer='on'] .cursor-bubble, :root[data-pointer='on'] .cursor-dot { opacity: 1; }
-.cursor-bubble { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
-.cursor-bubble span {
-  display: block; width: 100%; height: 100%; border-radius: 50%; position: relative;
-  border: 1px solid rgba(91, 42, 94, 0.55);
-  background: radial-gradient(circle at 50% 50%, transparent 50%, rgba(91, 42, 94, 0.1) 75%, rgba(29, 92, 69, 0.2) 100%);
-  box-shadow: inset -3px -4px 8px rgba(255, 250, 235, 0.5), 0 3px 8px rgba(40, 25, 8, 0.14);
-  transition: background-color 0.2s;
-}
-.cursor-bubble span::after { content: ''; position: absolute; top: 17%; left: 20%; width: 26%; height: 15%; border-radius: 50%; background: rgba(255, 255, 255, 0.85); transform: rotate(-36deg); }
-.cursor-bubble[data-hot='true'] span { background-color: rgba(91, 42, 94, 0.09); }
-:root[data-theme='night'] .cursor-bubble span { border-color: rgba(237, 226, 204, 0.6); box-shadow: inset -3px -4px 8px rgba(237, 226, 204, 0.2); }
-.cursor-dot { width: 5px; height: 5px; margin: -2.500px 0 0 -2.500px; border-radius: 50%; background: var(--ink); box-shadow: 0 0 0 1px var(--card); }
-
 /* Page turn */
 .flip-stage { position: fixed; inset: 0; z-index: 20; overflow: hidden; }
 .flip-veil { position: absolute; inset: 0; background: #261608; opacity: 0; }
@@ -23,6 +6,8 @@
 .flip-ghost { position: absolute; inset: 0; opacity: 0.075; }
 .flip-ghost .flip-page { background: none; }
 .flip-page { position: absolute; top: 0; left: 0; overflow: hidden; }
+/* The turning copy is a still: entrance animations must not replay on it. */
+.flip-page *, .flip-page *::before, .flip-page *::after { animation: none !important; transition: none !important; }
 .flip-strip { position: absolute; left: 0; top: -60px; transform-origin: 0 60px; }
 /* Across the curl, from the fold outward: crease, bright crest, falling shade, flat back. */
 .flip-curl { background: linear-gradient(90deg, rgba(48, 26, 8, 0.42), rgba(48, 26, 8, 0.12) 9%, rgba(255, 251, 236, 0.6) 26%, rgba(255, 251, 236, 0.12) 40%, rgba(48, 26, 8, 0.2) 66%, transparent); }
@@ -55,8 +40,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ink-heading .blot, .ink-heading .quill, .ink-caret { animation: none; }
   .resolving :is(h1, h2, h3, p, li, dl, table) { animation: fade-in 0.25s both; animation-delay: 0s; }
-  .cursor-bubble { transition: none; }
 }
 @keyframes fade-in { from { opacity: 0; } }
 
-@media print { .bottom-nav, .cursor-bubble, .cursor-dot, .paper-bg { display: none; } }
+@media print { .bottom-nav, .cursor, .paper-bg { display: none; } }

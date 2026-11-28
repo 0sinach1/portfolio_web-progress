@@ -3,6 +3,7 @@ import { flushSync } from 'react-dom'
 import { resolve } from './lib/router'
 import { snapshot, turn, fade } from './lib/pageFlip'
 import { load, getReady, prefetch } from './lib/pages'
+import { reveal, magnetic } from './lib/motion'
 import { NavContext } from './components/Link'
 import BottomNav from './components/BottomNav'
 import Cursor from './components/Cursor'
@@ -15,6 +16,9 @@ function PageBody({ id }) {
   const [resolving, setResolving] = useState(false)
   const Page = getReady(id)
   const waited = useRef(!Page)
+  const body = useRef(null)
+
+  useEffect(() => (Page ? reveal(body.current) : undefined), [Page])
 
   useEffect(() => {
     if (getReady(id)) return
@@ -42,7 +46,7 @@ function PageBody({ id }) {
     )
   }
   if (!Page) return <InkLoader />
-  return <div className={`shell${resolving ? ' resolving' : ''}`}><Page /></div>
+  return <div ref={body} className={`shell${resolving ? ' resolving' : ''}`}><Page /></div>
 }
 
 export default function App() {
@@ -84,6 +88,8 @@ export default function App() {
     window.addEventListener('popstate', pop)
     return () => window.removeEventListener('popstate', pop)
   }, [go])
+
+  useEffect(() => magnetic(), [])
 
   // The flip stage is sized once, so end the turn if the window changes shape.
   useEffect(() => {

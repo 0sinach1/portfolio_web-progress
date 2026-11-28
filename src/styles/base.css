@@ -97,9 +97,15 @@ section > h2 { margin-bottom: 1.75rem; }
 }
 .nav-extras a, .nav-extras button { padding: 0; }
 .bottom-nav a:hover, .bottom-nav button:hover { background: var(--rule); }
-.bottom-nav [aria-current='page'] { background: var(--ink); color: var(--card); }
+/* The sliding highlight sits behind the current tab. */
+.nav-pages { position: relative; }
+.nav-pages li:not(.nav-pill) { position: relative; z-index: 1; }
+.nav-pages .nav-pill { position: absolute; top: 0; left: 0; z-index: 0; background: var(--ink); border-radius: 12px; pointer-events: none; }
+.nav-pages .nav-pill.ready { transition: transform 0.65s var(--spring), width 0.65s var(--spring), opacity 0.2s; }
+.nav-pages a { transition: color 0.25s, scale 0.2s; }
+.bottom-nav .nav-pages [aria-current='page'] { background: transparent; color: var(--card); }
 
-@media (max-width: 880px) {
+@media (max-width: 1100px) {
   .bottom-nav {
     left: 0.5rem; right: 0.5rem; transform: none; width: auto; max-width: 30rem; margin-inline: auto;
     flex-direction: column; gap: 0.25rem; padding: 0.3rem; bottom: calc(0.5rem + env(safe-area-inset-bottom));

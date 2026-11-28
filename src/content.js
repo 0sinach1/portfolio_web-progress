@@ -20,8 +20,11 @@ export const home = {
   title: 'I build software for the conditions people actually have.',
   intro:
     'I’m Ifeanyi, a computer science student at Landmark University. I work on web apps, data analysis and machine learning, with an eye on Nigerian problems, where data costs money and the connection can drop.',
-  note: 'originally from Enugu',
+  portraitCaption: 'hi, that’s me',
 }
+
+// Your Instagram profile link. The button on the Photos page appears once this is filled in.
+export const instagramUrl = ''
 
 export const featured = [
   {
@@ -47,12 +50,12 @@ export const figures = [
   { value: '10', label: 'navigable screens in the OjaBrain prototype' },
 ]
 
-// lens: 'software' | 'data'. `href` is a live demo, `repo` is the source code. Both are optional.
+// lens: 'software' | 'data' | 'idea' (not built yet; shown only under “On my mind”). `href` is a live demo, `repo` is the source code. Both are optional.
 export const projects = [
   { lens: 'software', name: 'Landmark University Welfare Portal', status: 'Live', stack: 'Next.js, FastAPI, Supabase',
     body: 'A welfare portal for my university, deployed and running. It’s the production work I’m proudest of.',
     href: 'https://luwelfareportal.vercel.app' },
-  { lens: 'software', name: 'Rhetorik', status: 'Live', stack: 'Static web app',
+  { lens: 'software', name: 'Rhetorik', status: 'Live', stack: 'a static web build',
     body: 'Runs a debate session: timer, speaker queue, scoring, a second screen over HDMI and PDF export. I built it to fill a gap in debate club tooling.',
     href: 'https://rhetorik.netlify.app' },
   { lens: 'data', name: 'Fraud detection model', status: 'Notebook', stack: 'Python, XGBoost, SMOTE, scikit-learn',
@@ -82,6 +85,19 @@ export const projects = [
     repo: 'https://github.com/0sinach1/laptop-sleep-timer' },
   { lens: 'software', name: 'Eden by Jossie', status: 'Prototype', stack: 'GSAP, Three.js, Framer Motion',
     body: 'A motion-heavy prototype for a fashion site.' },
+
+  { lens: 'idea', name: 'Saint Ines', status: 'Pre-production', stack: 'Unity 6, Blender',
+    body: 'A psychological horror game. The game bible is written.' },
+  { lens: 'idea', name: 'Proof of Work', status: 'Pre-production', stack: 'to be confirmed',
+    body: 'A jump-scare horror game set around crypto mining. The game bible is written.' },
+  { lens: 'idea', name: 'Endless runner', status: 'Idea', stack: 'to be confirmed',
+    body: 'A running game in the spirit of Subway Surfers.' },
+  { lens: 'idea', name: 'GamerKeys', status: 'Early concept', stack: 'to be confirmed',
+    body: 'A competitive keyboard trainer.' },
+  // More ideas you can switch on by removing the slashes:
+  // { lens: 'idea', name: 'VeriHome', status: 'Concept', stack: 'to be confirmed', body: 'A verified rental marketplace for Lagos with a capped agency fee and fraud checks.' },
+  // { lens: 'idea', name: 'Payments webhook lab', status: 'Idea', stack: 'FastAPI', body: 'A sandbox that shows how payments survive duplicate and out-of-order webhooks.' },
+  // { lens: 'idea', name: 'Data Cost Meter', status: 'Idea', stack: 'to be confirmed', body: 'Shows what a web page costs to load in mobile data.' },
 ]
 
 export const audiences = [
@@ -104,32 +120,91 @@ export const offers = {
 export const about = {
   title: 'About me',
   paragraphs: [
-    'I taught myself to code before university. I’m now in my third year of computer science at Landmark University, Omu-Aran, and expect to graduate in 2028.',
-    'When I notice a missing tool, I tend to build one with a clear point of view. My machine learning base is classical (XGBoost, scikit-learn), and I’m working towards LLM and AI engineering.',
+    'Hey, I’m Ifeanyi. I started teaching myself to code before university. These days I’m a third-year computer science student at Landmark University in Omu-Aran, and I expect to graduate in 2028.',
+    'When I spot a missing tool, I tend to build my own, with a few opinions baked in. The problems I like are close to home: data costs money, the network drops, and sometimes a phone is the only computer you’ve got. I’ve had phone-only stretches myself, so I take that seriously.',
+    'Fintech and AI automation have had my attention for a long time. I even ran a small venture around automation, FlowAI, before closing it. My machine learning roots are classical (XGBoost and scikit-learn), and I’m working my way towards LLM and AI engineering.',
+    'I like to build in public, and I have a YouTube channel called Data Driven Dev. Away from code there’s usually a trumpet, a mix, a run or a camera involved.',
+  ],
+  now: [
+    'Going deeper into Python back-end engineering.',
+    'Working on my drone predictive maintenance capstone.',
+    'Heading DevOps development for my university’s Student Council.',
+    'Assistant coaching on Landmark University’s track development project, mostly with beginner sprinters.',
   ],
   timeline: [
     { when: 'Now', what: 'DevOps Development Head, Landmark University Student Council', more: 'I was DevOps Development Lead in 2025.' },
+    { when: 'Now', what: 'Assistant coach, LMU Track Development Project', more: 'A programme for sprinters at Landmark University.' },
     { when: '2026', what: 'Industrial training, Nigerian Technical Aid Corps', more: 'Programs Department, Abuja.' },
     { when: '2025–26', what: 'Founded FlowAI', more: 'An AI automation venture for Nigerian small businesses, now closed.' },
   ],
-  away: [
-    'I play the trumpet.',
-    'I DJ Afro House and cut beat-synced video.',
-    'I run and train calisthenics.',
-    'I crochet and knit.',
-    'Cars, anime, games, badminton and a camera take the rest.',
-  ],
 }
+
+// Terra facts checked against TechCabal’s funding report on 27 Nov 2026: https://techcabal.com/?p=194765
+export const headed = {
+  title: 'Where I’m headed',
+  paragraphs: [
+    'I want to move into aerospace and defence tech, and the place I have my eye on is Terra Industries. It’s a Nigerian company building drones, sentry towers and ground robots to help protect critical infrastructure, with a factory in Abuja.',
+    'I’d love to do my industrial training there in 2027. My way in is the work itself: my capstone studies drone telemetry and predictive maintenance, asking what flight data can say about a part that is wearing out.',
+  ],
+  steps: [
+    { title: 'Now', body: 'Flying in simulation with PX4 and Gazebo, and building the module that injects wear into the telemetry.' },
+    { title: 'Next', body: 'A capstone I can demo, with results I can explain and limits I’m honest about.' },
+    { title: 'Then', body: 'Industrial training in aerospace or defence tech, ideally at Terra.' },
+  ],
+  disclaimer: 'This is a personal goal. I’m not affiliated with Terra Industries.',
+}
+
+export const interests = [
+  { name: 'Aerospace and drones', why: 'Telemetry, flight simulation and keeping aircraft healthy.' },
+  { name: 'Defence tech', why: 'Hardware and software that help protect critical infrastructure.' },
+  { name: 'Data and machine learning', why: 'From messy tables to models I can question.' },
+  { name: 'Back-end and DevOps', why: 'APIs, deployments and the parts that need to stay up.' },
+  { name: 'Fintech and AI automation', why: 'Payments, small businesses and dull work that software can take over.' },
+  { name: 'Transport and maps', why: 'RailPulse is where I explore this one.' },
+  { name: 'Games and 3D', why: 'Horror game ideas, Unity and Blender.' },
+  { name: 'Video and storytelling', why: 'Cinematic shots and edits that land on the beat.' },
+]
+
+// Hover (or tap) a row to open it. Put pictures in src/media/away/<id>/ and they appear by themselves.
+export const away = [
+  { id: 'trumpet', title: 'Trumpet', body: 'I play the trumpet.' },
+  { id: 'dj', title: 'DJing', body: 'I DJ Afro House and cut beat-synced video.' },
+  { id: 'running', title: 'Running and calisthenics', body: 'I run and train calisthenics.' },
+  { id: 'badminton', title: 'Badminton', body: 'I play badminton.' },
+  { id: 'camera', title: 'Camera', body: 'Photography and cinematic video.' },
+  { id: 'games', title: 'Games', body: 'I enjoy playing games, and I have ideas for making some.' },
+  { id: 'cars', title: 'Cars', body: 'I’m into cars.' },
+]
 
 // Carried over from your previous site.
 export const skills = [
+  { group: 'Software engineering', items: ['Python with FastAPI and Django REST', 'React and TypeScript', 'Next.js', 'REST APIs and Supabase', 'Payment integrations (Flutterwave, Monnify)', 'Workflow automation with n8n'] },
   { group: 'Data analysis', items: ['Python (Pandas, NumPy)', 'Data cleaning and wrangling', 'Statistical analysis', 'Excel (advanced)', 'SQL databases'] },
   { group: 'Visualisation', items: ['Matplotlib and Seaborn', 'Plotly and interactive charts', 'Data storytelling', 'Dashboard design', 'Visual communication'] },
-  { group: 'Machine learning', items: ['Scikit-learn', 'Classification and regression', 'Feature engineering', 'Model evaluation', 'Predictive analytics'] },
-  { group: 'Development', items: ['Python programming', 'Jupyter notebooks', 'Git and version control', 'Automation and scripting', 'Cloud platforms'] },
+  { group: 'Machine learning', items: ['Scikit-learn, XGBoost and PyTorch', 'Classification and regression', 'Feature engineering', 'Model evaluation', 'Predictive analytics'] },
+  { group: 'Tools and workflow', items: ['Python programming', 'Jupyter notebooks', 'Git and version control', 'Automation and scripting', 'Cloud platforms'] },
 ]
+
+// Side roads. The note is shown beside them so nobody mistakes them for core strengths.
+export const detours = {
+  note: 'These are side roads I’m exploring because they interest me. I’m still learning, so please don’t read them as professional experience.',
+  items: [
+    { name: 'Blender', level: 'Learning modelling and rigging' },
+    { name: 'Game development', level: 'Unity 6, with horror games in pre-production' },
+    { name: 'Video editing', level: 'Beat-synced edits in CapCut' },
+  ],
+}
 
 export const contact = {
   title: 'Write to me',
   intro: 'I’m open to data analysis projects and machine learning collaborations. Tell me what you’re trying to fix, or what role you’re filling.',
+  // `id` must match an entry in `socials`.
+  rows: [
+    { id: 'email', name: 'Email', handle: person.email, note: 'best for detail' },
+    { id: 'github', name: 'GitHub', handle: 'github.com/0sinach1', note: 'read the code' },
+    { id: 'linkedin', name: 'LinkedIn', handle: 'linkedin.com/in/osinachi-ifeanyi', note: 'the work side' },
+    { id: 'youtube', name: 'YouTube', handle: 'Data Driven Dev', note: 'watch along' },
+    { id: 'x', name: 'X', handle: '@IfeanyiOs1', note: 'quick thoughts' },
+    { id: 'whatsapp', name: 'WhatsApp', handle: 'Send me a message', note: 'say hi' },
+  ],
 }

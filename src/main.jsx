@@ -7,8 +7,11 @@ import '@fontsource/caveat/500.css'
 import './styles/base.css'
 import './styles/pages.css'
 import './styles/effects.css'
+import './styles/features.css'
 import { installPaper } from './lib/paper'
+import { installSpring } from './lib/motion'
 import App from './App'
 
 installPaper()
+installSpring()
 createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)

@@ -1,8 +1,7 @@
-.hero h1 { max-width: 17ch; }
-.hero-foot { display: flex; justify-content: space-between; gap: 2rem; margin-top: 2.25rem; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
+.hero h1 { font-size: clamp(2.5rem, 5.1vw, 4.1rem); max-width: 17ch; text-wrap: balance; }
+.hero .lede { margin-top: 2rem; }
 .lede { font-size: 1.35rem; line-height: 1.55; color: var(--ink-soft); max-width: 54ch; }
-.margin-note { font: 500 1.75rem/1.1 var(--hand); color: var(--plum); transform: rotate(-4deg); align-self: flex-start; max-width: 11ch; }
-.margin-note svg { display: block; width: 70px; height: 40px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 
 /* Featured plates: solid dyed stock in the two accents, the same in both themes. */
 .plate { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.500rem); align-items: center; padding: clamp(1.5rem, 4.500vw, 3.500rem); border-radius: 6px; color: var(--on-plate); }
@@ -43,9 +42,13 @@ tbody tr { border-top: 1px solid var(--rule); }
 
 .page-head h1 { margin-bottom: 1.25rem; }
 .page-head .lede + .lede { margin-top: 1rem; }
-.lenses { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
-.lenses button { min-height: 44px; padding: 0.25rem 1.1rem; font: 600 1.05rem var(--body); color: var(--ink); background: transparent; border: 1.5px solid var(--rule); border-radius: 30px; cursor: pointer; }
-.lenses button[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.lenses { position: relative; display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+.lenses button { position: relative; z-index: 1; min-height: 44px; padding: 0.25rem 1.1rem; font: 600 1.05rem var(--body); color: var(--ink); background: transparent; border: 1.5px solid var(--rule); border-radius: 30px; cursor: pointer; transition: color 0.25s, border-color 0.25s; }
+.lenses button[aria-pressed='true'] { color: var(--paper); border-color: transparent; }
+.lens-pill { position: absolute; top: 0; left: 0; background: var(--ink); border-radius: 30px; transition: transform 0.6s var(--spring), width 0.6s var(--spring); }
+.idea-note { margin-top: 1.25rem; font-style: italic; }
+.lens-idea .status { color: var(--plum); }
+.lens-idea h2 { text-decoration: underline dashed var(--rule); text-underline-offset: 8px; text-decoration-thickness: 1.5px; }
 .index { margin-top: 2.5rem; }
 .entry { display: grid; grid-template-columns: 1fr 1.35fr; gap: 0.75rem 2.5rem; padding: 2.25rem 0; border-top: 1px solid var(--rule); }
 .entry h2 { font-size: 1.6rem; }
@@ -53,25 +56,15 @@ tbody tr { border-top: 1px solid var(--rule); }
 .lens-software .status { color: var(--green); }
 .lens-data .status { color: var(--plum); }
 .entry-links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
-.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 2.25rem 2rem; }
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2.25rem 2rem; }
 .skills h3 { padding-bottom: 0.6rem; border-bottom: 3px double var(--rule); }
 .skills li { padding-top: 0.55rem; }
 .stack { font-style: italic; color: var(--ink-soft); margin-top: 0.5rem; }
 
 .timeline li { display: grid; grid-template-columns: 8rem 1fr; gap: 0.25rem 1.5rem; padding: 1.5rem 0; border-top: 1px solid var(--rule); }
 .when { font: 500 1.5rem/1.3 var(--hand); color: var(--plum); }
-.away { padding: 1rem clamp(1.25rem, 4vw, 2.500rem); }
-.away li { padding: 0.85rem 0; font-size: 1.3rem; }
-.away li + li { border-top: 1px solid var(--rule); }
-
-.letter { margin-top: 2.5rem; padding: clamp(1.5rem, 5vw, 3rem); }
-.address { font: 400 clamp(1.25rem, 4.500vw, 2.5rem)/1.3 var(--display); overflow-wrap: anywhere; max-width: none; }
-.elsewhere { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; margin-top: 2.5rem; }
-.elsewhere a { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; }
 
 @media (max-width: 760px) {
-  .hero-foot { flex-direction: column; gap: 1.5rem; }
-  .margin-note { max-width: none; display: flex; align-items: center; gap: 0.5rem; }
   .plate, .who li, .entry { grid-template-columns: 1fr; }
   .plate-plum .plate-text { order: 0; }
   .figures { grid-template-columns: 1fr; }

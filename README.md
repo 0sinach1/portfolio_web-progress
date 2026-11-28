@@ -9,21 +9,46 @@ Needs Node 20.19+ or 22.12+.
     npm run dev       # http://localhost:5173
     npm run build     # output in dist/
     npm run preview   # serve the build
+    npm run photos    # prepare your pictures (see below)
+
+## Add your pictures
+Put originals in these `photos-inbox/` folders (create any that are missing; the inbox is ignored by Git), then run `npm run photos`.
+
+| Folder | Shows up |
+|---|---|
+| `photos-inbox/portrait/` | Home, in place of the placeholder (the first file by name; a 4:5 crop looks best) |
+| `photos-inbox/gallery/` | The Photos page |
+| `photos-inbox/away/trumpet/`, `dj/`, `running/`, `badminton/`, `camera/`, `games/`, `cars/` | The matching row under “Away from the editor” (first four by name) |
+
+The script writes smaller WebP copies into `src/media/` without EXIF data, so GPS location isn't published. It doesn't hide anything visible in the picture. If an iPhone HEIC file is skipped, export it as JPG.
+
+- Captions come from file names: `01-sunset-practice.jpg` shows “Sunset practice”. Camera names like `IMG_2041` get none. Captions also serve as image descriptions for screen readers, so name your files.
+- To remove a picture, delete its copy in `src/media/`.
+- After adding pictures, commit `src/media/` and push.
+- Use pictures you took or have permission to use. Ask before showing other people, especially the athletes you coach.
+- Set `instagramUrl` in `src/content.js` to show the Instagram button.
+
+The Photos page doesn't sync with Instagram. The old Basic Display API for personal accounts ended in December 2024; the remaining Instagram APIs are for business and creator accounts and need an access token, which this static site has no safe place to hold.
+
 
 ## Files
 
     index.html                 page shell, sets the theme before first paint
     vercel.json                Vercel: Vite preset + deep-link rewrites
     public/                    favicon, Netlify redirects
+    scripts/photos.mjs         resizes pictures and drops their EXIF data
+    src/media/                 pictures used on the site
     src/content.js             ALL text, links, projects, figures, offers
     src/App.jsx                routing, page-turn trigger, loading states
     src/lib/router.js          routes; array order decides turn direction
     src/lib/pageFlip.js        page turn and reduced-motion fade
     src/lib/pages.js           page chunks, loader timing
     src/lib/paper.js           draws the paper fibre texture
-    src/components/            Cursor, InkLoader, BottomNav, Link, Icons, Art
-    src/pages/                 Home, Projects, Me, Contact, Missing
-    src/styles/                base (colours, type, nav), pages, effects
+    src/lib/media.js           finds pictures in src/media
+    src/lib/motion.js          springs, scroll reveals, magnetic buttons, tilt
+    src/components/            Cursor, Portrait, AwayTabs, CountUp, InkLoader, BottomNav, Link, Icons, Art
+    src/pages/                 Home, Projects, Me, Photos, Contact, Missing
+    src/styles/                base (colours, type, nav), pages, effects, features
 
 ## Fix in your public repos
 The redesign links to these, so visitors can compare them with the site. Checked from the code and saved notebook outputs (nothing was re-run) on 26 Nov 2026.
@@ -33,6 +58,11 @@ The redesign links to these, so visitors can compare them with the site. Checked
 - **laptop-sleep-timer:** the README says it monitors inactivity; `sleep_timer.py` runs a countdown. It also contains a path with your Windows user folder.
 
 ## Before you publish
+- [ ] Add your photo and pictures (above). Until then the site shows placeholders.
+- [ ] Read “About me”, “On my desk right now” and “Everything that pulls at me”. I wrote them in your voice from what I know about you, so fix anything that doesn't sound like you.
+- [ ] “Where I’m headed” says publicly that you want industrial training at Terra in 2027, and what you're building for the capstone. Check each step is true, and that others reading it (including at your university) is fine.
+- [ ] “On my mind” lists Saint Ines, Proof of Work, the endless runner and GamerKeys. Remove any you'd rather not announce. VeriHome and two of my suggested ideas are commented out in `src/content.js`.
+- [ ] The new software engineering and detour skills: keep only what you can discuss.
 - [ ] WhatsApp isn't on your current site. This link would publish your phone number; remove it in `src/content.js` if you don't want that.
 - [ ] The X link now matches your current site (`@IfeanyiOs1`).
 - [ ] The skills list is copied from your current site. Keep only what you can discuss in an interview.
@@ -59,13 +89,17 @@ Your current site auto-deploys from `0sinach1/portfolio_web-progress` on push to
 |---|---|
 | Turn speed (600 to 900ms) | `FLIP_MS` in `lib/pageFlip.js` |
 | First-visit loader length | `FIRST_VISIT_MIN_MS` in `lib/pages.js` (0 removes the hold) |
+| Photo movement | `MAX_SHIFT` and `REACH` in `components/Portrait.jsx` |
+| Hover card notes | the `data-cursor="Title\|Note"` attributes |
 | Preview the loader | add `?ink=4000` to the URL |
-| Colours | variables at the top of `styles/base.css`; the plates, art, cursor and favicon also use the hex values directly |
-| Cursor lag | the `70` in `components/Cursor.jsx` (higher is slower) |
+| Colours | variables at the top of `styles/base.css`; the plates, art, favicon and `features.css` also use hex values directly |
+| Hover card lag | the `60` in `components/Cursor.jsx` (higher is slower) |
 
 ## How it behaves
 - The page turn is a 2D peel along a slanted fold, with shading and shadows. It isn't a 3D paper simulation.
-- With reduced motion on: pages cross-fade, the loader is still, the cursor doesn't lag.
-- The custom cursor only appears with a mouse or trackpad.
+- With reduced motion on: pages cross-fade, the loader is still, the hover card doesn't lag, the photo stays put, and the added animations are switched off.
+- With a mouse or trackpad the cursor stays normal until it reaches something with a note, then opens into a card. Touch screens don't get it; nothing important is only in a note.
+- “Away from the editor” rows open on hover, click, tap or keyboard.
+- The photo moves opposite to the pointer, further as the pointer gets further away, up to a limit. On touch screens it responds while a finger is moving.
 - The loader appears on first visit (held at least 900ms, by choice) and whenever a page file isn't ready yet. Other pages are fetched in the background unless the browser reports data saver or 2G (not every browser reports this).
 - This is a client-rendered site, so link previews use the tags in `index.html` for every page.
