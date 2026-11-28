@@ -1,22 +1,34 @@
-import { about, headed, interests, skills, detours } from '../content'
+import { about, headed, interests, skills, detours, courses } from '../content'
 import AwayTabs from '../components/AwayTabs'
+import Heading, { Underline } from '../components/Heading'
+
+const TRAIL = 'M4 78C80 84 96 20 170 30s70 52 130 28c26-10 40-26 62-36'
 
 export default function Me() {
   return (
     <>
-      <header className="page-head">
-        <h1 tabIndex="-1">{about.title}</h1>
-        {about.paragraphs.map((p) => <p key={p} className="lede">{p}</p>)}
-      </header>
+      <div className="me-intro">
+        <header className="page-head">
+          <h1 tabIndex="-1">{about.title}</h1>
+          <Underline />
+          {about.paragraphs.map((p) => <p key={p} className="lede">{p}</p>)}
+        </header>
 
-      <section aria-labelledby="now-h">
-        <h2 id="now-h" data-reveal>On my desk right now</h2>
-        <ul className="now">{about.now.map((n) => <li key={n} data-reveal>{n}</li>)}</ul>
-      </section>
+        <aside className="desk" aria-labelledby="now-h">
+          <h2 id="now-h">On my desk right now</h2>
+          <ul className="pins">
+            {about.now.map((n, i) => <li key={n} style={{ '--i': i }}><span className="pin" aria-hidden="true" />{n}</li>)}
+          </ul>
+        </aside>
+      </div>
 
       <section aria-labelledby="headed-h" className="headed" data-reveal>
         <svg className="flight" viewBox="0 0 400 90" aria-hidden="true">
-          <path className="trail" d="M4 78C80 84 96 20 170 30s70 52 130 28c26-10 40-26 62-36" />
+          {/* A solid stroke used as a mask draws the dashed trail on. */}
+          <mask id="trail-ink" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="90">
+            <path className="trail-reveal" pathLength="1" d={TRAIL} />
+          </mask>
+          <path className="trail" mask="url(#trail-ink)" d={TRAIL} />
           <path className="craft" d="m362 22 30-12-14 29-4-13z" />
         </svg>
         <h2 id="headed-h">{headed.title}</h2>
@@ -28,14 +40,14 @@ export default function Me() {
       </section>
 
       <section aria-labelledby="pull-h">
-        <h2 id="pull-h" data-reveal>Everything that pulls at me</h2>
+        <Heading id="pull-h">Everything that pulls at me</Heading>
         <ul className="interests">
           {interests.map((i) => <li key={i.name} data-reveal><h3>{i.name}</h3><p>{i.why}</p></li>)}
         </ul>
       </section>
 
       <section aria-labelledby="so-far-h">
-        <h2 id="so-far-h" data-reveal>So far</h2>
+        <Heading id="so-far-h">So far</Heading>
         <ol className="timeline">
           {about.timeline.map((t) => (
             <li key={t.what} data-reveal>
@@ -47,7 +59,7 @@ export default function Me() {
       </section>
 
       <section aria-labelledby="skills-h">
-        <h2 id="skills-h" data-reveal>Skills and tools</h2>
+        <Heading id="skills-h">Skills and tools</Heading>
         <div className="skills">
           {skills.map((s) => (
             <div key={s.group} data-reveal>
@@ -59,12 +71,23 @@ export default function Me() {
         <aside className="detours" aria-labelledby="detours-h" data-reveal>
           <h3 id="detours-h">Detour skills</h3>
           <p className="disclaimer"><strong>Disclaimer:</strong> {detours.note}</p>
-          <ul>{detours.items.map((d) => <li key={d.name}><span>{d.name}</span><span>{d.level}</span></li>)}</ul>
+          <div className="detour-groups">
+            {detours.groups.map((g) => (
+              <div key={g.group}>
+                <h4>{g.group}</h4>
+                <ul>{g.items.map((d) => <li key={d.name}><span>{d.name}</span><span>{d.level}</span></li>)}</ul>
+              </div>
+            ))}
+          </div>
         </aside>
+        <div className="courses" data-reveal>
+          <h3>Courses I’ve finished</h3>
+          <ul>{courses.map((c) => <li key={c.name}><span>{c.name}</span><span>{c.by}</span></li>)}</ul>
+        </div>
       </section>
 
       <section aria-labelledby="away-h">
-        <h2 id="away-h" data-reveal>Away from the editor</h2>
+        <Heading id="away-h">Away from the editor</Heading>
         <div data-reveal><AwayTabs /></div>
       </section>
     </>

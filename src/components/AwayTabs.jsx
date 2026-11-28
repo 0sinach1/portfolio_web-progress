@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { away } from '../content'
 import { pictures } from '../lib/media'
 
@@ -23,37 +23,24 @@ function Prints({ id, title }) {
   )
 }
 
-/* Opens on hover with a mouse; on click, tap or keyboard everywhere. One row at a time. */
+/* A click or tap opens a row and closes the others. Rows never move just because the pointer passed by. */
 export default function AwayTabs() {
   const [open, setOpen] = useState(null)
   const [seen, setSeen] = useState({}) // pictures only download once their row has been opened
-  const intent = useRef(0)
-  const pointer = useRef('')
 
-  const show = (id) => { setOpen(id); setSeen((s) => ({ ...s, [id]: true })) }
-  const enter = (id) => (e) => {
-    if (e.pointerType !== 'mouse') return
-    clearTimeout(intent.current)
-    // A short pause stops rows flapping when the pointer only passes through.
-    intent.current = setTimeout(() => show(id), 160)
-  }
-  const leave = () => clearTimeout(intent.current)
-  const click = (id) => (e) => {
-    clearTimeout(intent.current)
-    // With a mouse the row is opened by hovering, so a click never snaps it shut.
-    const mouse = e.detail > 0 && pointer.current === 'mouse'
-    if (open !== id || mouse) show(id)
-    else setOpen(null)
+  const toggle = (id) => {
+    setOpen((current) => (current === id ? null : id))
+    setSeen((s) => ({ ...s, [id]: true }))
   }
 
   return (
-    <ul className="card tabs" onPointerLeave={(e) => { leave(); if (e.pointerType === 'mouse') setOpen(null) }}>
+    <ul className="card tabs">
       {away.map((a) => {
         const isOpen = open === a.id
         return (
-          <li key={a.id} className={isOpen ? 'tab open' : 'tab'} onPointerEnter={enter(a.id)} onPointerLeave={leave}>
+          <li key={a.id} className={isOpen ? 'tab open' : 'tab'}>
             <h3>
-              <button type="button" id={`tab-${a.id}`} aria-expanded={isOpen} aria-controls={`panel-${a.id}`} onPointerDown={(e) => { pointer.current = e.pointerType }} onClick={click(a.id)}>
+              <button type="button" id={`tab-${a.id}`} aria-expanded={isOpen} aria-controls={`panel-${a.id}`} onClick={() => toggle(a.id)} data-cursor={isOpen ? 'Close' : 'View'}>
                 <span>{a.title}</span><span className="plus" aria-hidden="true" />
               </button>
             </h3>

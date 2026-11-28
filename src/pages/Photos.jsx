@@ -1,3 +1,4 @@
+import { Underline } from '../components/Heading'
 import { useLayoutEffect, useRef, useState } from 'react'
 import { instagramUrl } from '../content'
 import { pictures } from '../lib/media'
@@ -42,10 +43,38 @@ export default function Photos() {
     if (e.key === 'ArrowLeft') step(-1)
   }
 
+  // Pick the print up: pull it down to put it away, or sideways for the next one.
+  const held = useRef(null)
+  const drag = {
+    onPointerDown: (e) => {
+      if (!e.isPrimary || e.button !== 0) return
+      held.current = { x: e.clientX, y: e.clientY }
+      e.currentTarget.setPointerCapture(e.pointerId)
+    },
+    onPointerMove: (e) => {
+      if (!held.current) return
+      const dx = e.clientX - held.current.x
+      const dy = e.clientY - held.current.y
+      e.currentTarget.style.translate = `${dx}px ${dy}px`
+      e.currentTarget.style.rotate = `${dx / 40}deg`
+    },
+    onPointerUp: (e) => {
+      if (!held.current) return
+      const dx = e.clientX - held.current.x
+      const dy = e.clientY - held.current.y
+      settle(e.currentTarget)
+      if (dy > 110 && dy > Math.abs(dx)) close()
+      else if (Math.abs(dx) > 70 && photos.length > 1) step(dx < 0 ? 1 : -1)
+    },
+    onPointerCancel: (e) => settle(e.currentTarget),
+  }
+  const settle = (img) => { held.current = null; img.style.translate = ''; img.style.rotate = '' }
+
   return (
     <>
       <header className="page-head">
         <h1 tabIndex="-1">Photos</h1>
+        <Underline />
         <p className="lede">Pictures I take, kept here where they get some room.</p>
         {instagramUrl && <p className="actions"><a className="button" href={instagramUrl} target="_blank" rel="noreferrer">See more on Instagram</a></p>}
       </header>
@@ -61,7 +90,7 @@ export default function Photos() {
         <ul className="gallery">
           {photos.map((p, i) => (
             <li key={p.src} data-reveal>
-              <button type="button" onClick={() => open(i)} data-cursor={`View|${p.caption || 'See it larger.'}`}>
+              <button type="button" onClick={() => open(i)} data-cursor="View">
                 <img ref={(n) => (thumbs.current[i] = n)} src={p.src} alt={p.caption || `Photo ${i + 1}`} loading="lazy" decoding="async" />
                 {p.caption && <span>{p.caption}</span>}
               </button>
@@ -75,7 +104,7 @@ export default function Photos() {
         {index !== null && photos[index] && (
           <>
             <figure>
-              <img ref={image} src={photos[index].src} alt={photos[index].caption || `Photo ${index + 1}`} onLoad={grow} />
+              <img ref={image} src={photos[index].src} alt={photos[index].caption || `Photo ${index + 1}`} onLoad={grow} draggable="false" {...drag} />
               <figcaption aria-live="polite">{photos[index].caption || `Photo ${index + 1}`} ({index + 1} of {photos.length})</figcaption>
             </figure>
             <div className="lightbox-controls">

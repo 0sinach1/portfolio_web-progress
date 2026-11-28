@@ -2,6 +2,7 @@
 const IMPORTS = {
   home: () => import('../pages/Home.jsx'),
   projects: () => import('../pages/Projects.jsx'),
+  case: () => import('../pages/Case.jsx'),
   me: () => import('../pages/Me.jsx'),
   photos: () => import('../pages/Photos.jsx'),
   contact: () => import('../pages/Contact.jsx'),

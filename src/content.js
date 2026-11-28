@@ -9,7 +9,8 @@ export const person = {
 // WhatsApp publishes your number to anyone who visits. Delete that entry to keep it private.
 export const socials = [
   { id: 'whatsapp', label: 'WhatsApp', href: 'https://wa.me/2349151234006' },
-  { id: 'x', label: 'X', href: 'https://x.com/IfeanyiOs1' },
+  { id: 'x', label: 'X', href: 'https://x.com/elvisflowai' },
+  { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/cantbe_elvis/' },
   { id: 'email', label: 'Email', href: `mailto:${person.email}` },
   { id: 'github', label: 'GitHub', href: 'https://github.com/0sinach1' },
   { id: 'linkedin', label: 'LinkedIn', href: 'https://www.linkedin.com/in/osinachi-ifeanyi' },
@@ -23,11 +24,14 @@ export const home = {
   portraitCaption: 'hi, that’s me',
 }
 
-// Your Instagram profile link. The button on the Photos page appears once this is filled in.
-export const instagramUrl = ''
+// Used by the button on the Photos page.
+export const instagramUrl = 'https://www.instagram.com/cantbe_elvis/'
 
+// Each featured entry gets its own page at /projects/<slug>. Add `story: ['paragraph', …]` to lengthen it.
+// A screenshot in src/media/projects/<slug>/ replaces the drawn illustration everywhere.
 export const featured = [
   {
+    slug: 'ojabrain',
     tone: 'green',
     name: 'OjaBrain',
     kind: 'Offline-first business app for informal traders',
@@ -35,6 +39,7 @@ export const featured = [
     art: 'ledger',
   },
   {
+    slug: 'fraud-detection',
     tone: 'plum',
     name: 'Fraud detection model',
     kind: 'XGBoost with SMOTE for imbalanced data',
@@ -58,7 +63,7 @@ export const projects = [
   { lens: 'software', name: 'Rhetorik', status: 'Live', stack: 'a static web build',
     body: 'Runs a debate session: timer, speaker queue, scoring, a second screen over HDMI and PDF export. I built it to fill a gap in debate club tooling.',
     href: 'https://rhetorik.netlify.app' },
-  { lens: 'data', name: 'Fraud detection model', status: 'Notebook', stack: 'Python, XGBoost, SMOTE, scikit-learn',
+  { lens: 'data', slug: 'fraud-detection', name: 'Fraud detection model', status: 'Notebook', stack: 'Python, XGBoost, SMOTE, scikit-learn',
     body: 'Classifies mobile money transactions where fraud is rare.',
     repo: 'https://github.com/0sinach1/fraud-detection-project' },
   { lens: 'data', name: 'Lagos Traffic Predictor', status: 'Deployed', stack: 'Python, Streamlit, scikit-learn, XGBoost',
@@ -85,6 +90,31 @@ export const projects = [
     repo: 'https://github.com/0sinach1/laptop-sleep-timer' },
   { lens: 'software', name: 'Eden by Jossie', status: 'Prototype', stack: 'GSAP, Three.js, Framer Motion',
     body: 'A motion-heavy prototype for a fashion site.' },
+
+  { lens: 'idea', name: 'Project Iron Arena', status: 'Concept', stack: 'Unreal Engine',
+    body: 'A 3D robot boxing game where you direct an autonomous fighter. Boxing is the entertainment; working with an intelligent machine is what should set it apart. It doesn’t do this yet.',
+    concept: {
+      tagline: 'Beyond the machine. Beyond the controller.',
+      idea: 'In most fighting games, you are the fighter’s hands. Here, I want you to be its strategist: you read the fight and give direction, and the robot works out how to act within what its body can do. I call that foundation Iron Command.',
+      roles: [
+        { who: 'You', what: 'Intention, judgment and strategy' },
+        { who: 'Its intelligence', what: 'Interpretation, decisions and adaptation' },
+        { who: 'The fighter', what: 'Movement, response and performance' },
+      ],
+      question: 'How much control should a person give an intelligent machine?',
+      goals: [
+        'The robot reads a command in context instead of obeying blindly.',
+        'It tells you about important decisions, knows when it needs direction, and lets you override it.',
+        'A heavy fighter and an agile one differ because of how they’re built, not their paint.',
+      ],
+      principles: [
+        { name: 'Mechanical authenticity', what: 'Every robot should feel physically built.' },
+        { name: 'Meaningful intelligence', what: 'The AI has to change how a match plays.' },
+        { name: 'Human–machine collaboration', what: 'You matter without controlling every action.' },
+        { name: 'Distinct mechanical identity', what: 'Each fighter looks and behaves like itself.' },
+        { name: 'Entertainment first', what: 'The technology has to make the game more fun.' },
+      ],
+    } },
 
   { lens: 'idea', name: 'Saint Ines', status: 'Pre-production', stack: 'Unity 6, Blender',
     body: 'A psychological horror game. The game bible is written.' },
@@ -161,11 +191,11 @@ export const interests = [
   { name: 'Back-end and DevOps', why: 'APIs, deployments and the parts that need to stay up.' },
   { name: 'Fintech and AI automation', why: 'Payments, small businesses and dull work that software can take over.' },
   { name: 'Transport and maps', why: 'RailPulse is where I explore this one.' },
-  { name: 'Games and 3D', why: 'Horror game ideas, Unity and Blender.' },
+  { name: 'Games and 3D', why: 'Robot boxing and horror game ideas, game engines and Blender.' },
   { name: 'Video and storytelling', why: 'Cinematic shots and edits that land on the beat.' },
 ]
 
-// Hover (or tap) a row to open it. Put pictures in src/media/away/<id>/ and they appear by themselves.
+// Click or tap a row to open it. Put pictures in src/media/away/<id>/ and they appear by themselves.
 export const away = [
   { id: 'trumpet', title: 'Trumpet', body: 'I play the trumpet.' },
   { id: 'dj', title: 'DJing', body: 'I DJ Afro House and cut beat-synced video.' },
@@ -178,22 +208,57 @@ export const away = [
 
 // Carried over from your previous site.
 export const skills = [
-  { group: 'Software engineering', items: ['Python with FastAPI and Django REST', 'React and TypeScript', 'Next.js', 'REST APIs and Supabase', 'Payment integrations (Flutterwave, Monnify)', 'Workflow automation with n8n'] },
+  { group: 'Software engineering', items: ['Python with FastAPI', 'Django and Django REST', 'REST APIs', 'Supabase', 'Payment integrations (Flutterwave, Monnify)'] },
+  { group: 'Front end and motion', items: ['HTML, CSS and JavaScript', 'React and TypeScript', 'Next.js and Vite', 'GSAP and Framer Motion', 'Three.js', 'Interactive prototypes'] },
+  { group: 'AI and automation', items: ['Offline voice AI with Whisper and Ollama', 'Apps built on the Claude API', 'Agent workflows with MCP', 'Workflow automation with n8n', 'Google Apps Script'] },
+  { group: 'Drones and simulation (capstone, in progress)', items: ['PX4 software-in-the-loop', 'Gazebo', 'pyMAVLink', 'MAVSDK-Python', 'Synthetic wear injection for telemetry'] },
   { group: 'Data analysis', items: ['Python (Pandas, NumPy)', 'Data cleaning and wrangling', 'Statistical analysis', 'Excel (advanced)', 'SQL databases'] },
   { group: 'Visualisation', items: ['Matplotlib and Seaborn', 'Plotly and interactive charts', 'Data storytelling', 'Dashboard design', 'Visual communication'] },
   { group: 'Machine learning', items: ['Scikit-learn, XGBoost and PyTorch', 'Classification and regression', 'Feature engineering', 'Model evaluation', 'Predictive analytics'] },
-  { group: 'Tools and workflow', items: ['Python programming', 'Jupyter notebooks', 'Git and version control', 'Automation and scripting', 'Cloud platforms'] },
+  { group: 'Tools and workflow', items: ['Jupyter notebooks', 'Git and version control', 'Automation and scripting', 'Cloud platforms', 'Streamlit, Vercel and Netlify'] },
 ]
 
 // Side roads. The note is shown beside them so nobody mistakes them for core strengths.
 export const detours = {
-  note: 'These are side roads I’m exploring because they interest me. I’m still learning, so please don’t read them as professional experience.',
-  items: [
-    { name: 'Blender', level: 'Learning modelling and rigging' },
-    { name: 'Game development', level: 'Unity 6, with horror games in pre-production' },
-    { name: 'Video editing', level: 'Beat-synced edits in CapCut' },
+  note: 'These are side roads I take because they interest me. My level differs from one to the next, so please don’t read them as professional qualifications.',
+  groups: [
+    { group: '3D, games and maps', items: [
+      { name: 'Blender', level: 'Learning modelling and rigging' },
+      { name: 'Unity 6', level: 'Horror games in pre-production' },
+      { name: 'Unreal Engine', level: 'For my robot boxing concept' },
+      { name: 'Game bibles', level: 'Written for Saint Ines and Proof of Work' },
+      { name: 'Maps and transit data', level: 'Leaflet and GTFS, through RailPulse' },
+    ] },
+    { group: 'Picture, sound and design', items: [
+      { name: 'Photography and video', level: 'Cinematic shooting' },
+      { name: 'Video editing', level: 'DaVinci Resolve' },
+      { name: 'Beat-synced edits', level: 'Cutting video to the music' },
+      { name: 'DJing', level: 'Afro House' },
+      { name: 'Trumpet', level: 'I play it' },
+      { name: 'Film planning', level: 'Production blueprints for a short film' },
+      { name: 'Graphic design', level: 'Event banners and programme layouts, with AI tools' },
+      { name: 'UI and UX', level: 'Design briefs and clickable prototypes' },
+    ] },
+    { group: 'People, content and sport', items: [
+      { name: 'Athletics coaching', level: 'Assistant coach, mostly beginner sprinters' },
+      { name: 'Sports organising', level: 'Ran Student Council tryouts across five sports' },
+      { name: 'Training plans', level: 'A 12-week calisthenics plan and a React tracker' },
+      { name: 'YouTube', level: 'Data Driven Dev' },
+      { name: 'Content planning', level: 'An eight-week LinkedIn calendar' },
+      { name: 'Community setup', level: 'WhatsApp communities for sports' },
+    ] },
   ],
 }
+
+// From your LinkedIn certifications. Remove any you can’t show.
+export const courses = [
+  { name: 'Python (Basic)', by: 'HackerRank' },
+  { name: 'Introduction to Python', by: 'DataCamp' },
+  { name: 'Introduction to SQL', by: 'DataCamp' },
+  { name: 'Machine Learning Crash Course: linear and logistic regression modules', by: 'Google' },
+  { name: 'Understanding Prompt Engineering', by: 'DataCamp' },
+  { name: 'AI for Beginners', by: 'HP LIFE' },
+]
 
 export const contact = {
   title: 'Write to me',
@@ -204,7 +269,8 @@ export const contact = {
     { id: 'github', name: 'GitHub', handle: 'github.com/0sinach1', note: 'read the code' },
     { id: 'linkedin', name: 'LinkedIn', handle: 'linkedin.com/in/osinachi-ifeanyi', note: 'the work side' },
     { id: 'youtube', name: 'YouTube', handle: 'Data Driven Dev', note: 'watch along' },
-    { id: 'x', name: 'X', handle: '@IfeanyiOs1', note: 'quick thoughts' },
+    { id: 'x', name: 'X', handle: '@elvisflowai', note: 'quick thoughts' },
+    { id: 'instagram', name: 'Instagram', handle: '@cantbe_elvis', note: 'sports and chaos' },
     { id: 'whatsapp', name: 'WhatsApp', handle: 'Send me a message', note: 'say hi' },
   ],
 }

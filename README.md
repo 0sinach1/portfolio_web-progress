@@ -26,10 +26,17 @@ The script writes smaller WebP copies into `src/media/` without EXIF data, so GP
 - To remove a picture, delete its copy in `src/media/`.
 - After adding pictures, commit `src/media/` and push.
 - Use pictures you took or have permission to use. Ask before showing other people, especially the athletes you coach.
-- Set `instagramUrl` in `src/content.js` to show the Instagram button.
+- The Instagram links are in `socials`, `contact.rows` and `instagramUrl` in `src/content.js`.
 
 The Photos page doesn't sync with Instagram. The old Basic Display API for personal accounts ended in December 2024; the remaining Instagram APIs are for business and creator accounts and need an access token, which this static site has no safe place to hold.
 
+
+## Case studies and added motion
+- Both featured projects have a page at `/projects/<slug>`. It uses the text in `featured`; add `story: ['paragraph', …]` to say more. To add one, give it a `slug` there, add the slug to `CASES` in `lib/router.js`, and set the same `slug` on its row in `projects` if it has one.
+- For a real screenshot, put it in `photos-inbox/projects/<slug>/` and run `npm run photos`. It replaces the drawing everywhere.
+- Between Home or Projects and a case study, the picture grows or shrinks and the page does not turn. This needs the View Transitions API and a loaded page; otherwise you get the turn (or the fade with reduced motion). If no matching picture is on screen, the pages cross-fade.
+- On a wide screen with a mouse, project rows with a picture show a print that follows the pointer; click the row to open it. Elsewhere the picture sits in the row.
+- Also: hand-drawn heading lines, the loader stroke becoming the title underline, stamped idea statuses, a flight trail that draws on, and swipe or pull-down in the photo viewer.
 
 ## Files
 
@@ -42,12 +49,13 @@ The Photos page doesn't sync with Instagram. The old Basic Display API for perso
     src/App.jsx                routing, page-turn trigger, loading states
     src/lib/router.js          routes; array order decides turn direction
     src/lib/pageFlip.js        page turn and reduced-motion fade
+    src/lib/morph.js           picture-to-case-study transition
     src/lib/pages.js           page chunks, loader timing
     src/lib/paper.js           draws the paper fibre texture
     src/lib/media.js           finds pictures in src/media
     src/lib/motion.js          springs, scroll reveals, magnetic buttons, tilt
-    src/components/            Cursor, Portrait, AwayTabs, CountUp, InkLoader, BottomNav, Link, Icons, Art
-    src/pages/                 Home, Projects, Me, Photos, Contact, Missing
+    src/components/            Cursor, Portrait, AwayTabs, CountUp, InkLoader, Heading, Preview, ProjectArt, Concept, BottomNav, Link, Icons, Art
+    src/pages/                 Home, Projects, Case, Me, Photos, Contact, Missing
     src/styles/                base (colours, type, nav), pages, effects, features
 
 ## Fix in your public repos
@@ -62,9 +70,9 @@ The redesign links to these, so visitors can compare them with the site. Checked
 - [ ] Read “About me”, “On my desk right now” and “Everything that pulls at me”. I wrote them in your voice from what I know about you, so fix anything that doesn't sound like you.
 - [ ] “Where I’m headed” says publicly that you want industrial training at Terra in 2027, and what you're building for the capstone. Check each step is true, and that others reading it (including at your university) is fine.
 - [ ] “On my mind” lists Saint Ines, Proof of Work, the endless runner and GamerKeys. Remove any you'd rather not announce. VeriHome and two of my suggested ideas are commented out in `src/content.js`.
-- [ ] The new software engineering and detour skills: keep only what you can discuss.
+- [ ] The skills, detour skills and courses: I built these from my notes on your projects. Keep only what you can discuss or show.
 - [ ] WhatsApp isn't on your current site. This link would publish your phone number; remove it in `src/content.js` if you don't want that.
-- [ ] The X link now matches your current site (`@IfeanyiOs1`).
+- [ ] The X link points to `@elvisflowai`. Your older live site used `@IfeanyiOs1`; confirm which you want.
 - [ ] The skills list is copied from your current site. Keep only what you can discuss in an interview.
 - [ ] Approve "Who can I help?" and "Ways to work together". The offer is a draft.
 - [ ] Check project descriptions and statuses, especially work whose code I haven't seen (OjaBrain, DieselConnect, E-Ticket and others without a code link).
@@ -90,16 +98,17 @@ Your current site auto-deploys from `0sinach1/portfolio_web-progress` on push to
 | Turn speed (600 to 900ms) | `FLIP_MS` in `lib/pageFlip.js` |
 | First-visit loader length | `FIRST_VISIT_MIN_MS` in `lib/pages.js` (0 removes the hold) |
 | Photo movement | `MAX_SHIFT` and `REACH` in `components/Portrait.jsx` |
-| Hover card notes | the `data-cursor="Title\|Note"` attributes |
+| Hover label words | the `data-cursor="View"` attributes |
 | Preview the loader | add `?ink=4000` to the URL |
 | Colours | variables at the top of `styles/base.css`; the plates, art, favicon and `features.css` also use hex values directly |
-| Hover card lag | the `60` in `components/Cursor.jsx` (higher is slower) |
+| Hover label lag | the `55` in `components/Cursor.jsx` (higher is slower) |
 
 ## How it behaves
 - The page turn is a 2D peel along a slanted fold, with shading and shadows. It isn't a 3D paper simulation.
-- With reduced motion on: pages cross-fade, the loader is still, the hover card doesn't lag, the photo stays put, and the added animations are switched off.
-- With a mouse or trackpad the cursor stays normal until it reaches something with a note, then opens into a card. Touch screens don't get it; nothing important is only in a note.
-- “Away from the editor” rows open on hover, click, tap or keyboard.
+- With reduced motion on: pages cross-fade, the loader is still, the hover label doesn't lag, the photo stays put, and the added animations are switched off.
+- With a mouse or trackpad the cursor stays normal until it reaches something clickable, then opens into a rounded label (usually “View”). On small targets the label floats above the pointer so it doesn't cover them. Touch screens don't get it.
+- “Away from the editor” rows open on click, tap or keyboard.
+- On screens 380px wide or less, the email icon is left out of the bottom bar to keep the others easy to tap. Email is still on the Contact page.
 - The photo moves opposite to the pointer, further as the pointer gets further away, up to a limit. On touch screens it responds while a finger is moving.
 - The loader appears on first visit (held at least 900ms, by choice) and whenever a page file isn't ready yet. Other pages are fetched in the background unless the browser reports data saver or 2G (not every browser reports this).
 - This is a client-rendered site, so link previews use the tags in `index.html` for every page.
