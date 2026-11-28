@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ifeanyi Elvis Osinachi</title>
+    <meta name="description" content="Ifeanyi Elvis Osinachi, a computer science student building software and machine learning projects around Nigerian problems." />
+    <meta property="og:title" content="Ifeanyi Elvis Osinachi" />
+    <meta property="og:description" content="Software and machine learning projects built around Nigerian problems." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      // Set the theme before first paint so night mode never flashes light.
+      try {
+        var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day')
+        document.documentElement.dataset.theme = t
+      } catch (e) { document.documentElement.dataset.theme = 'day' }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
