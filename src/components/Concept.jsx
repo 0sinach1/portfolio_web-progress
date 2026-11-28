@@ -2,7 +2,7 @@
 export default function Concept({ name, concept }) {
   return (
     <details className="concept">
-      <summary data-cursor="View">Read the concept<span className="sr-only"> for {name}</span></summary>
+      <summary>Read the concept<span className="sr-only"> for {name}</span></summary>
       <div className="card concept-body">
         <p className="concept-tagline">{concept.tagline}</p>
         <p>{concept.idea}</p>

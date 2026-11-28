@@ -15,8 +15,8 @@ export default function Home() {
           <Underline />
           <p className="lede">{home.intro}</p>
           <p className="actions">
-            <Link className="button" to="/projects" data-cursor="View">See my projects</Link>
-            <Link className="text-link" to="/contact" data-cursor="View">Write to me</Link>
+            <Link className="button" to="/projects">See my projects</Link>
+            <Link className="text-link" to="/contact">Write to me</Link>
           </p>
         </div>
         <Portrait />
@@ -31,9 +31,9 @@ export default function Home() {
                 <h3>{f.name}</h3>
                 <p className="kind">{f.kind}</p>
                 <p>{f.body}</p>
-                <p><Link className="text-link" data-cursor="View" to={`/projects/${f.slug}`}>Open the case study<span className="sr-only"> for {f.name}</span></Link></p>
+                <p><Link className="text-link" to={`/projects/${f.slug}`}>Open the case study<span className="sr-only"> for {f.name}</span></Link></p>
               </div>
-              <Link className="plate-art" data-morph={f.slug} data-cursor="View" to={`/projects/${f.slug}`} tabIndex={-1} aria-hidden="true"><ProjectArt slug={f.slug} /></Link>
+              <Link className="plate-art" data-morph={f.slug} to={`/projects/${f.slug}`} tabIndex={-1} aria-hidden="true"><ProjectArt slug={f.slug} /></Link>
             </article>
           )
         })}

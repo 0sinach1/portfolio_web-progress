@@ -11,7 +11,7 @@ export default function Case({ slug }) {
 
   return (
     <article>
-      <p><Link className="text-link" data-cursor="View" to="/projects">All projects</Link></p>
+      <p><Link className="text-link" to="/projects">All projects</Link></p>
       <header className="page-head case-head">
         <h1 tabIndex="-1">{f.name}</h1>
         <Underline />
@@ -26,14 +26,14 @@ export default function Case({ slug }) {
         {listed && (
           <>
             <p className="stack">Stack: {listed.stack}</p>
-            {listed.repo && <p><a className="text-link" data-cursor="View" href={listed.repo} target="_blank" rel="noreferrer">View code</a></p>}
+            {listed.repo && <p><a className="text-link" href={listed.repo} target="_blank" rel="noreferrer">View code</a></p>}
           </>
         )}
       </div>
       {next !== f && (
         <p className="case-next" data-reveal>
           <span>Next project</span>
-          <Link data-cursor="View" to={`/projects/${next.slug}`}>{next.name}</Link>
+          <Link to={`/projects/${next.slug}`}>{next.name}</Link>
         </p>
       )}
     </article>

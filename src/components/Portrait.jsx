@@ -64,7 +64,7 @@ export default function Portrait() {
 
   return (
     <div ref={slot} className="portrait-slot">
-      <figure ref={frame} className="portrait" data-cursor="Catch me">
+      <figure ref={frame} className="portrait">
         <span className="tape" aria-hidden="true" />
         {photo ? (
           <img src={photo.src} alt="Portrait of Ifeanyi" />

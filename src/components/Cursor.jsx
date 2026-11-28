@@ -1,12 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 
 /*
- * The system cursor stays as it is. Over anything marked data-cursor="View", it opens into a
- * rounded label with that word. On roomy targets the label sits on the pointer. On small ones
- * (nav, buttons, text links) it floats just above, so it never hides what you are about to click.
+ * The system cursor stays as it is. Over anything marked data-cursor="View" (only the closed
+ * "Away from the editor" rows), the pointer opens into a rounded label with that word.
  */
-const ROOMY = { width: 160, height: 56 }
-
 export default function Cursor() {
   const [enabled, setEnabled] = useState(false)
   const anchor = useRef(null)
@@ -29,7 +26,6 @@ export default function Cursor() {
     const size = { w: 0, h: 0 }
     let active = null
     let text = ''
-    let compact = false
     let raf = 0
     let last = performance.now()
     let inside = false
@@ -53,14 +49,9 @@ export default function Cursor() {
       size.w = Math.max(76, word.current.offsetWidth + 36)
       size.h = 40
       pill.current.style.setProperty('--w', `${size.w}px`)
-      const box = found.getBoundingClientRect()
-      compact = box.width < ROOMY.width || box.height < ROOMY.height
       if (fresh) { pos.x = target.x; pos.y = target.y }
-      anchor.current.classList.toggle('compact', compact)
       anchor.current.classList.add('open')
-      // Floating above a small target, the normal cursor stays. On a roomy one, the pill becomes the cursor.
-      if (compact) delete document.documentElement.dataset.pointer
-      else document.documentElement.dataset.pointer = 'expanded'
+      document.documentElement.dataset.pointer = 'expanded'
     }
 
     const loop = (now) => {
@@ -69,8 +60,7 @@ export default function Cursor() {
       pos.x += (target.x - pos.x) * k
       pos.y += (target.y - pos.y) * k
       if (anchor.current) {
-        let y = pos.y - size.h / 2
-        if (compact) y = pos.y - size.h - 14 < 8 ? pos.y + 26 : pos.y - size.h - 14
+        const y = pos.y - size.h / 2
         const x = Math.max(8, Math.min(window.innerWidth - size.w - 8, pos.x - size.w / 2))
         // The wrapper moves to the centre; the pill grows outwards from it.
         pill.current.parentElement.style.transform = `translate3d(${x + size.w / 2}px, ${y + size.h / 2}px, 0)`

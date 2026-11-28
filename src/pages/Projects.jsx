@@ -76,7 +76,7 @@ export default function Projects() {
         <div className="lenses" role="group" aria-label="Filter projects" ref={bar}>
           <span className="lens-pill" ref={pill} aria-hidden="true" />
           {LENSES.map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={lens === id} onClick={() => choose(id)} data-cursor="View">{label}</button>
+            <button key={id} type="button" aria-pressed={lens === id} onClick={() => choose(id)}>{label}</button>
           ))}
         </div>
         {lens === 'idea' && <p className="idea-note">None of these is finished. They’re projects I propose to build or have in mind.</p>}
@@ -84,7 +84,7 @@ export default function Projects() {
       </header>
       <ul className="index" ref={ul}>
         {list.map((p) => (
-          <li key={p.name} data-key={p.name} data-preview={hasArt(p.slug) ? p.slug : undefined} data-cursor={hasArt(p.slug) ? 'View' : undefined} className={`entry lens-${p.lens}`} onClick={hasArt(p.slug) ? openRow(p.slug) : undefined}>
+          <li key={p.name} data-key={p.name} data-preview={hasArt(p.slug) ? p.slug : undefined} className={`entry lens-${p.lens}`} onClick={hasArt(p.slug) ? openRow(p.slug) : undefined}>
             <div className="entry-title">
               <h2>{p.name}</h2>
               <p className="status">{p.status}</p>
@@ -95,9 +95,9 @@ export default function Projects() {
               <p className="stack">Stack: {p.stack}</p>
               {(p.href || p.repo || p.slug) && (
                 <p className="entry-links">
-                  {p.slug && <Link className="text-link" data-cursor="View" to={`/projects/${p.slug}`}>Case study<span className="sr-only"> for {p.name}</span></Link>}
-                  {p.href && <a className="text-link" href={p.href} target="_blank" rel="noreferrer" data-cursor="View">Visit site<span className="sr-only"> for {p.name}</span></a>}
-                  {p.repo && <a className="text-link" href={p.repo} target="_blank" rel="noreferrer" data-cursor="View">View code<span className="sr-only"> for {p.name}</span></a>}
+                  {p.slug && <Link className="text-link" to={`/projects/${p.slug}`}>Case study<span className="sr-only"> for {p.name}</span></Link>}
+                  {p.href && <a className="text-link" href={p.href} target="_blank" rel="noreferrer">Visit site<span className="sr-only"> for {p.name}</span></a>}
+                  {p.repo && <a className="text-link" href={p.repo} target="_blank" rel="noreferrer">View code<span className="sr-only"> for {p.name}</span></a>}
                 </p>
               )}
             </div>

@@ -62,7 +62,7 @@ export default function BottomNav({ current }) {
         <li className="nav-pill" ref={pill} aria-hidden="true" role="presentation" />
         {ROUTES.map((r) => (
           <li key={r.id}>
-            <Link to={r.path} aria-current={current === r.id ? 'page' : undefined} data-cursor="View">
+            <Link to={r.path} aria-current={current === r.id ? 'page' : undefined}>
               <Icon name={r.id} /><span>{r.label}</span>
             </Link>
           </li>
@@ -71,14 +71,13 @@ export default function BottomNav({ current }) {
       <ul className="nav-extras">
         {socials.map((s) => (
           <li key={s.id}>
-            <a href={s.href} aria-label={s.label} data-cursor={s.label} {...(s.id === 'email' ? {} : { target: '_blank', rel: 'noreferrer' })}>
+            <a href={s.href} aria-label={s.label} {...(s.id === 'email' ? {} : { target: '_blank', rel: 'noreferrer' })}>
               <Icon name={s.id} />
             </a>
           </li>
         ))}
         <li>
-          <button type="button" onClick={toggle} aria-label={theme === 'day' ? 'Switch to night theme' : 'Switch to day theme'}
-            data-cursor={theme === 'day' ? 'Night' : 'Day'}>
+          <button type="button" onClick={toggle} aria-label={theme === 'day' ? 'Switch to night theme' : 'Switch to day theme'}>
             <span key={theme} className="spin-in"><Icon name={theme === 'day' ? 'moon' : 'sun'} /></span>
           </button>
         </li>
