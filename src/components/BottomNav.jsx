@@ -6,6 +6,21 @@ import { calm } from '../lib/motion'
 import Link from './Link'
 import Icon from './Icons'
 
+const NOTES = {
+  home: 'Home|Back to the first page.',
+  projects: 'Projects|Built, building and on my mind.',
+  me: 'Me|The long version, and where I’m headed.',
+  photos: 'Photos|Pictures I take.',
+  contact: 'Contact|Every way to reach me.',
+  whatsapp: 'WhatsApp|Say hi.',
+  x: 'X|@elvisflowai',
+  instagram: 'Instagram|@cantbe_elvis',
+  email: 'Email|Best for detail.',
+  github: 'GitHub|Read the code.',
+  linkedin: 'LinkedIn|The work side.',
+  youtube: 'YouTube|Data Driven Dev',
+}
+
 export default function BottomNav({ current }) {
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'day')
   const list = useRef(null)
@@ -62,7 +77,7 @@ export default function BottomNav({ current }) {
         <li className="nav-pill" ref={pill} aria-hidden="true" role="presentation" />
         {ROUTES.map((r) => (
           <li key={r.id}>
-            <Link to={r.path} aria-current={current === r.id ? 'page' : undefined}>
+            <Link to={r.path} aria-current={current === r.id ? 'page' : undefined} data-cursor={NOTES[r.id]}>
               <Icon name={r.id} /><span>{r.label}</span>
             </Link>
           </li>
@@ -71,13 +86,14 @@ export default function BottomNav({ current }) {
       <ul className="nav-extras">
         {socials.map((s) => (
           <li key={s.id}>
-            <a href={s.href} aria-label={s.label} {...(s.id === 'email' ? {} : { target: '_blank', rel: 'noreferrer' })}>
+            <a href={s.href} aria-label={s.label} data-cursor={NOTES[s.id]} {...(s.id === 'email' ? {} : { target: '_blank', rel: 'noreferrer' })}>
               <Icon name={s.id} />
             </a>
           </li>
         ))}
         <li>
-          <button type="button" onClick={toggle} aria-label={theme === 'day' ? 'Switch to night theme' : 'Switch to day theme'}>
+          <button type="button" onClick={toggle} aria-label={theme === 'day' ? 'Switch to night theme' : 'Switch to day theme'}
+            data-cursor={theme === 'day' ? 'Night|Read by lamplight.' : 'Day|Back to daylight paper.'}>
             <span key={theme} className="spin-in"><Icon name={theme === 'day' ? 'moon' : 'sun'} /></span>
           </button>
         </li>

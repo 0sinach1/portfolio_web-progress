@@ -98,7 +98,7 @@ Your current site auto-deploys from `0sinach1/portfolio_web-progress` on push to
 | Turn speed (600 to 900ms) | `FLIP_MS` in `lib/pageFlip.js` |
 | First-visit loader length | `FIRST_VISIT_MIN_MS` in `lib/pages.js` (0 removes the hold) |
 | Photo movement | `MAX_SHIFT` and `REACH` in `components/Portrait.jsx` |
-| Hover label | `data-cursor="View"` in `components/AwayTabs.jsx` |
+| Hover bubble text | `data-cursor="Title\|Note"` on the element; the nav notes are `NOTES` in `components/BottomNav.jsx` |
 | Preview the loader | add `?ink=4000` to the URL |
 | Colours | variables at the top of `styles/base.css`; the plates, art, favicon and `features.css` also use hex values directly |
 | Hover label lag | the `55` in `components/Cursor.jsx` (higher is slower) |
@@ -106,7 +106,7 @@ Your current site auto-deploys from `0sinach1/portfolio_web-progress` on push to
 ## How it behaves
 - The page turn is a 2D peel along a slanted fold, with shading and shadows. It isn't a 3D paper simulation.
 - With reduced motion on: pages cross-fade, the loader is still, the hover label doesn't lag, the photo stays put, and the added animations are switched off.
-- With a mouse or trackpad the cursor stays normal everywhere except the closed “Away from the editor” rows, where it opens into a rounded “View” box. Touch screens don't get it.
+- With a mouse or trackpad the cursor stays normal until it is over something with a note. There a purple dot opens into a bubble. The closed “Away from the editor” rows show a rounded “View” box instead. Touch screens get neither.
 - “Away from the editor” rows open on click, tap or keyboard.
 - On screens 380px wide or less, the email icon is left out of the bottom bar to keep the others easy to tap. Email is still on the Contact page.
 - The photo moves opposite to the pointer, further as the pointer gets further away, up to a limit. On touch screens it responds while a finger is moving.

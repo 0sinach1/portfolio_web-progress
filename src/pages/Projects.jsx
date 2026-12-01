@@ -75,8 +75,8 @@ export default function Projects() {
         <p className="lede">Each entry says where it stands, from live to still only an idea.</p>
         <div className="lenses" role="group" aria-label="Filter projects" ref={bar}>
           <span className="lens-pill" ref={pill} aria-hidden="true" />
-          {LENSES.map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={lens === id} onClick={() => choose(id)}>{label}</button>
+          {LENSES.map(([id, label, note]) => (
+            <button key={id} type="button" aria-pressed={lens === id} onClick={() => choose(id)} data-cursor={`${label}|${note}`}>{label}</button>
           ))}
         </div>
         {lens === 'idea' && <p className="idea-note">None of these is finished. They’re projects I propose to build or have in mind.</p>}
@@ -96,8 +96,8 @@ export default function Projects() {
               {(p.href || p.repo || p.slug) && (
                 <p className="entry-links">
                   {p.slug && <Link className="text-link" to={`/projects/${p.slug}`}>Case study<span className="sr-only"> for {p.name}</span></Link>}
-                  {p.href && <a className="text-link" href={p.href} target="_blank" rel="noreferrer">Visit site<span className="sr-only"> for {p.name}</span></a>}
-                  {p.repo && <a className="text-link" href={p.repo} target="_blank" rel="noreferrer">View code<span className="sr-only"> for {p.name}</span></a>}
+                  {p.href && <a className="text-link" href={p.href} target="_blank" rel="noreferrer" data-cursor={`Open ${p.name}|The live version, in a new tab.`}>Visit site<span className="sr-only"> for {p.name}</span></a>}
+                  {p.repo && <a className="text-link" href={p.repo} target="_blank" rel="noreferrer" data-cursor="Source code|Opens on GitHub in a new tab.">View code<span className="sr-only"> for {p.name}</span></a>}
                 </p>
               )}
             </div>

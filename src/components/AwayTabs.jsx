@@ -40,7 +40,7 @@ export default function AwayTabs() {
         return (
           <li key={a.id} className={isOpen ? 'tab open' : 'tab'}>
             <h3>
-              <button type="button" id={`tab-${a.id}`} aria-expanded={isOpen} aria-controls={`panel-${a.id}`} onClick={() => toggle(a.id)} data-cursor={isOpen ? undefined : 'View'}>
+              <button type="button" id={`tab-${a.id}`} aria-expanded={isOpen} aria-controls={`panel-${a.id}`} onClick={() => toggle(a.id)} data-cursor={isOpen ? undefined : 'View'} data-cursor-shape="pill">
                 <span>{a.title}</span><span className="plus" aria-hidden="true" />
               </button>
             </h3>

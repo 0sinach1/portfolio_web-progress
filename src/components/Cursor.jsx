@@ -1,12 +1,16 @@
 import { useEffect, useRef, useState } from 'react'
 
 /*
- * The system cursor stays as it is. Over anything marked data-cursor="View" (only the closed
- * "Away from the editor" rows), the pointer opens into a rounded label with that word.
+ * The system cursor stays as it is. Over anything marked data-cursor="Title|A short note", a purple
+ * dot opens into a card that carries the note. Elements with data-cursor-shape="pill" (the closed
+ * "Away from the editor" rows) get a rounded label instead. Nothing depends on these extras.
  */
 export default function Cursor() {
   const [enabled, setEnabled] = useState(false)
   const anchor = useRef(null)
+  const card = useRef(null)
+  const title = useRef(null)
+  const note = useRef(null)
   const pill = useRef(null)
   const word = useRef(null)
 
@@ -23,12 +27,13 @@ export default function Cursor() {
     const calmQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
     const target = { x: -100, y: -100 }
     const pos = { x: -100, y: -100 }
-    const size = { w: 0, h: 0 }
     let active = null
     let text = ''
     let raf = 0
     let last = performance.now()
     let inside = false
+    let isPill = false
+    let pillWidth = 0
 
     const close = () => {
       active = null
@@ -44,26 +49,44 @@ export default function Cursor() {
       const fresh = !active
       active = found
       text = found.dataset.cursor
-      word.current.textContent = text
-      // Measure the word so the pill can grow from a dot to exactly this size.
-      size.w = Math.max(76, word.current.offsetWidth + 36)
-      size.h = 40
-      pill.current.style.setProperty('--w', `${size.w}px`)
+      isPill = found.dataset.cursorShape === 'pill'
+      anchor.current.classList.toggle('as-pill', isPill)
+      if (isPill) {
+        word.current.textContent = text
+        pillWidth = Math.max(76, word.current.offsetWidth + 36)
+        pill.current.style.setProperty('--w', `${pillWidth}px`)
+      } else {
+        const [head, body = ''] = text.split('|')
+        title.current.textContent = head
+        note.current.textContent = body
+        note.current.hidden = !body
+        // Measure the content so the card can grow from a dot to exactly this size.
+        const content = card.current.firstChild
+        card.current.style.setProperty('--w', `${content.offsetWidth}px`)
+        card.current.style.setProperty('--h', `${content.offsetHeight}px`)
+      }
       if (fresh) { pos.x = target.x; pos.y = target.y }
       anchor.current.classList.add('open')
       document.documentElement.dataset.pointer = 'expanded'
     }
 
     const loop = (now) => {
-      const k = calmQuery.matches ? 1 : 1 - Math.exp(-Math.min(64, now - last) / 55)
+      const k = calmQuery.matches ? 1 : 1 - Math.exp(-Math.min(64, now - last) / 60)
       last = now
       pos.x += (target.x - pos.x) * k
       pos.y += (target.y - pos.y) * k
       if (anchor.current) {
-        const y = pos.y - size.h / 2
-        const x = Math.max(8, Math.min(window.innerWidth - size.w - 8, pos.x - size.w / 2))
-        // The wrapper moves to the centre; the pill grows outwards from it.
-        pill.current.parentElement.style.transform = `translate3d(${x + size.w / 2}px, ${y + size.h / 2}px, 0)`
+        anchor.current.firstChild.style.transform = `translate3d(${target.x}px, ${target.y}px, 0)`
+        const w = card.current.firstChild.offsetWidth
+        const h = card.current.firstChild.offsetHeight
+        // Open towards whichever side has room.
+        const x = pos.x + 14 + w > window.innerWidth - 8 ? pos.x - 14 - w : pos.x + 14
+        const y = pos.y + 18 + h > window.innerHeight - 8 ? pos.y - 14 - h : pos.y + 18
+        card.current.style.transform = `translate3d(${Math.max(8, x)}px, ${Math.max(8, y)}px, 0)`
+        // The pill sits centred on the pointer, held inside the window.
+        const half = pillWidth / 2
+        const px = Math.max(8 + half, Math.min(window.innerWidth - 8 - half, pos.x))
+        pill.current.parentElement.style.transform = `translate3d(${px}px, ${pos.y}px, 0)`
       }
       raf = requestAnimationFrame(loop)
     }
@@ -100,6 +123,13 @@ export default function Cursor() {
   if (!enabled) return null
   return (
     <div ref={anchor} className="cursor" aria-hidden="true">
+      <div className="cursor-dot" />
+      <div ref={card} className="cursor-card">
+        <div className="cursor-content">
+          <strong ref={title} />
+          <span ref={note} />
+        </div>
+      </div>
       <div className="cursor-spot">
         <div ref={pill} className="cursor-pill"><span ref={word} /></div>
       </div>

@@ -8,7 +8,21 @@
   transition: width 0.5s var(--spring), height 0.5s var(--spring), opacity 0.15s;
 }
 .cursor-pill span { font: 400 1.05rem/1 var(--display); white-space: nowrap; }
-.cursor.open .cursor-pill { width: var(--w); height: 40px; opacity: 1; }
+.cursor-dot, .cursor-card { position: absolute; top: 0; left: 0; opacity: 0; will-change: transform; }
+.cursor-dot { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--plum); border: 2px solid var(--card); box-shadow: 0 1px 5px rgba(30, 15, 5, 0.4); }
+.cursor-card {
+  width: 12px; height: 12px; overflow: hidden; border-radius: 50%; background: var(--ink); color: var(--paper);
+  box-shadow: 0 14px 28px -12px rgba(25, 12, 2, 0.6);
+  transition: width 0.5s var(--spring), height 0.5s var(--spring), border-radius 0.3s, opacity 0.15s;
+}
+.cursor-content { width: max-content; max-width: 240px; padding: 0.55rem 0.9rem 0.65rem; line-height: 1.3; }
+.cursor-content strong { display: block; font: 400 1rem/1.3 var(--display); }
+.cursor-content span { display: block; font-size: 0.95rem; margin-top: 0.15rem; }
+.cursor-content span[hidden] { display: none; }
+.cursor.open .cursor-dot, .cursor.open .cursor-card { opacity: 1; }
+.cursor.open:not(.as-pill) .cursor-card { width: var(--w); height: var(--h); border-radius: 4px 16px 16px 16px; }
+.cursor.open.as-pill .cursor-pill { width: var(--w); height: 40px; opacity: 1; }
+.cursor.open.as-pill .cursor-dot, .cursor.open.as-pill .cursor-card { opacity: 0; }
 
 /* ---------- Portrait ---------- */
 .portrait-slot { perspective: 900px; justify-self: center; width: min(100%, 19rem); }
@@ -195,7 +209,7 @@ a.plate-art { display: block; color: inherit; text-decoration: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .detour-groups li, .concept summary::after, .cursor-pill, .pins li, .nav-pages .nav-pill.ready, .lens-pill, .panel, .prints li, .tab.open .prints li, .post-row a::before, .stamp, .interests li, .gallery button, .plate-art, .button, .text-link, .nav-extras .icon, .tab button > span:first-child, .plus, .post-arrow { transition: none; }
+  .detour-groups li, .concept summary::after, .cursor-pill, .cursor-card, .pins li, .nav-pages .nav-pill.ready, .lens-pill, .panel, .prints li, .tab.open .prints li, .post-row a::before, .stamp, .interests li, .gallery button, .plate-art, .button, .text-link, .nav-extras .icon, .tab button > span:first-child, .plus, .post-arrow { transition: none; }
   .pins li, .concept[open] .concept-body, .post-row, .spin-in, .headed.revealed .craft { animation: none; }
 }
 

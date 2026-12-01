@@ -90,7 +90,7 @@ export default function Photos() {
         <ul className="gallery">
           {photos.map((p, i) => (
             <li key={p.src} data-reveal>
-              <button type="button" onClick={() => open(i)}>
+              <button type="button" onClick={() => open(i)} data-cursor={`View|${p.caption || 'See it larger.'}`}>
                 <img ref={(n) => (thumbs.current[i] = n)} src={p.src} alt={p.caption || `Photo ${i + 1}`} loading="lazy" decoding="async" />
                 {p.caption && <span>{p.caption}</span>}
               </button>

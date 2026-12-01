@@ -27,7 +27,7 @@ export default function Contact() {
       <ul className="card post">
         {rows.map((r, i) => (
           <li key={r.id} className={`post-row ${i % 2 ? 'plum' : 'green'}`} style={{ '--i': i }}>
-            <a href={r.href} {...(r.id === 'email' ? {} : { target: '_blank', rel: 'noreferrer' })}>
+            <a href={r.href} {...(r.id === 'email' ? {} : { target: '_blank', rel: 'noreferrer' })} data-cursor={`${r.name}|${r.id === 'email' ? 'Opens your mail app.' : 'Opens in a new tab.'}`}>
               <span className="stamp" aria-hidden="true"><span><Icon name={r.id} /></span></span>
               <span className="post-name">{r.name}</span>
               {/* Long handles may break before @ or after a slash, not mid-word. */}
@@ -36,7 +36,7 @@ export default function Contact() {
               <svg className="post-arrow" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 14c10-3 22-3 34-2m-9-8 10 8-11 7" /></svg>
             </a>
             {r.id === 'email' && (
-              <button type="button" className="copy" onClick={copy}>
+              <button type="button" className="copy" onClick={copy} data-cursor="Copy|Puts my address on your clipboard.">
                 {state === 'copied' ? 'Copied' : 'Copy address'}
               </button>
             )}

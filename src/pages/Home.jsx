@@ -15,8 +15,8 @@ export default function Home() {
           <Underline />
           <p className="lede">{home.intro}</p>
           <p className="actions">
-            <Link className="button" to="/projects">See my projects</Link>
-            <Link className="text-link" to="/contact">Write to me</Link>
+            <Link className="button" to="/projects" data-cursor="Projects|Open the work, one entry at a time.">See my projects</Link>
+            <Link className="text-link" to="/contact" data-cursor="Contact|I’d like to hear from you.">Write to me</Link>
           </p>
         </div>
         <Portrait />
